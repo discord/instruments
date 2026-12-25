@@ -39,7 +39,7 @@ defmodule Instruments.Probe.Definitions do
   The probe type can be:
 
     * `gauge`: A single emitted value
-    * `counter`: A value that's incremented or decremeted over time.
+    * `counter`: A value that's incremented or decremented over time.
        If the value is negative, a decrement command is issued,
        otherwise an increment command is executed.
     * `histogram`: A value combined into a series and then listed as percentages.

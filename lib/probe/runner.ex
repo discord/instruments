@@ -3,7 +3,7 @@ defmodule Instruments.Probe.Runner do
 
   # A module tasked with running probes.
   # This module is a controller process for running module-based probes.
-  # It periodically exectues callback functions on the probes, and reports their
+  # It periodically executes callback functions on the probes, and reports their
   # results to statix.
 
   defmodule State do

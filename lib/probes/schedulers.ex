@@ -3,7 +3,7 @@ defmodule Instruments.Probes.Schedulers do
   A probe that reports erlang's internal CPU usage
 
   Any good system monitoring needs to understand how hard the CPU is working. In
-  an Erlang ecosystem, this can be somewhat challenging becase when an Erlang
+  an Erlang ecosystem, this can be somewhat challenging because when an Erlang
   system isn't busy, the BEAM vm keeps its schedulers in tight loops so they don't get
   descheduled by the operating system. This can make external CPU metrics like `top`
   report that the system is actually much busier than it is.
@@ -18,13 +18,13 @@ defmodule Instruments.Probes.Schedulers do
   reports. In these cases, you can override the count by configuring
   `num_logical_processors_override` on the `instruments` application.
 
-  To use this probe, add the following function somewhwere in your application's
+  To use this probe, add the following function somewhere in your application's
   initialization:
 
       alias Instruments
       Probe.define!("erlang.scheduler_utilization", :gauge, module: Probes.Schedulers, keys: ~w(weighted total))
 
-  The probe will now report two metrics, `erlang.scheduler_utilization.total` and `erlang.scheduler_utilization.total`.
+  The probe will now report two metrics, `erlang.scheduler_utilization.weighted` and `erlang.scheduler_utilization.total`.
   """
   alias Instruments.Probe
 
@@ -52,7 +52,7 @@ defmodule Instruments.Probes.Schedulers do
         {active + (new_active - old_active), total + (new_total - old_total)}
       end)
 
-    # this alogrithm taken from http://erlang.org/doc/man/erlang.html#statistics_scheduler_wall_time
+    # this algorithm taken from http://erlang.org/doc/man/erlang.html#statistics_scheduler_wall_time
     stats =
       case total do
         0 ->

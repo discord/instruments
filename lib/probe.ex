@@ -55,7 +55,7 @@ defmodule Instruments.Probe do
   value of the probe, which is reported to the underlying statistics system.
 
   Return values can either take the form of a single numeric value, or a
-  keyword list keys -> numeric values. Nil values won't be reported to the
+  keyword list of keys -> numeric values. Nil values won't be reported to the
   statistics system.
   """
   @callback probe_get_value(state) :: {:ok, probe_value}
